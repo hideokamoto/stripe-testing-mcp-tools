@@ -214,8 +214,12 @@ Add the server to your Claude Desktop configuration:
 
 ## Agent Skills / Plugin
 
-This repository ships as a **Claude Code plugin** so that agents can use the
-Stripe testing tools with the right procedures and guardrails built in.
+This repository ships as a **Claude Code plugin** named `revtrona-billing-test`
+(shown as "Revtrona Billing Test Kit"), so that agents can use the Stripe
+testing tools with the right procedures and guardrails built in. The plugin name
+is ours rather than Stripe's, because the Claude plugin directory holds a plugin
+whose name can be mistaken for a brand that isn't the publisher's. The npm
+package and the MCP server keep the name `stripe-test-mcp`.
 
 ### Two lanes for Stripe testing
 
@@ -255,8 +259,8 @@ the one that matches your intent:
 
 When this plugin is installed in Claude Code, the MCP tools become available
 and Claude can load the relevant skill automatically based on the task, or you
-can invoke one directly (for example `/stripe-test-mcp:stripe-billing-cycle-test`
-or `/stripe-test-mcp:stripe-fixtures`).
+can invoke one directly (for example `/revtrona-billing-test:stripe-billing-cycle-test`
+or `/revtrona-billing-test:stripe-fixtures`).
 
 When you enable the plugin, Claude Code asks for a **Stripe test secret key**
 (`sk_test_...` or `rk_test_...`). The field is marked sensitive, so Claude Code

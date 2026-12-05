@@ -56,6 +56,23 @@ test('plugin.json declares the stripe-test-mcp server inline, with no root .mcp.
   assert.ok(mcpServers[pkg.name], `plugin.json mcpServers has no "${pkg.name}" server`);
 });
 
+// The plugin directory holds a plugin whose name, displayName or author.name can
+// be mistaken for a brand that isn't the publisher's ("Name matches a known
+// brand"). The npm package and the MCP server may say Stripe; the plugin may not.
+test('the plugin name, displayName and author name do not use the Stripe brand', () => {
+  for (const [field, value] of [
+    ['name', plugin.name],
+    ['displayName', plugin.displayName],
+    ['author.name', plugin.author?.name],
+  ]) {
+    assert.doesNotMatch(
+      String(value ?? ''),
+      /stripe/i,
+      `plugin.json ${field} is "${value}"; name the plugin after this project, not Stripe`
+    );
+  }
+});
+
 test('every package launcher in plugin.json runs an exact version', () => {
   for (const [name, server] of servers) {
     if (!LAUNCHERS.has(server.command)) continue;
