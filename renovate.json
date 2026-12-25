@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>hideokamoto/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Group runtime dependency minor and patch updates while keeping them manual because they can affect users.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "production dependencies",
+      "automerge": false
+    },
+    {
+      "description": "Group development dependency updates to keep routine maintenance in one pull request.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "groupName": "development dependencies"
+    },
+    {
+      "description": "The landing site deploys from main, so its updates stay manual even when they are development dependencies.",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["site/**"],
+      "automerge": false
+    }
+  ]
+}
